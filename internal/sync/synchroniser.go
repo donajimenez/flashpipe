@@ -408,22 +408,22 @@ func (s *Synchroniser) SingleArtifactToTenant(artifactId, artifactName, artifact
 				return err
 			}
 
-			designtimeVersion, _, _, err := dt.Get(artifactId, "active")
-			if err != nil {
-				return err
-			}
-			r := api.NewRuntime(s.exe)
-			runtimeVersion, _, err := r.Get(artifactId)
-			if err != nil {
-				return err
-			}
-			if runtimeVersion == designtimeVersion {
-				log.Info().Msg("Undeploying existing runtime artifact with same version number due to changes in design")
-				err = r.UnDeploy(artifactId)
-				if err != nil {
-					return err
-				}
-			}
+			// designtimeVersion, _, _, err := dt.Get(artifactId, "active")
+			// if err != nil {
+			// 	return err
+			// }
+			// r := api.NewRuntime(s.exe)
+			// runtimeVersion, _, err := r.Get(artifactId)
+			// if err != nil {
+			// 	return err
+			// }
+			// if runtimeVersion == designtimeVersion {
+			// 	log.Info().Msg("Undeploying existing runtime artifact with same version number due to changes in design")
+			// 	err = r.UnDeploy(artifactId)
+			// 	if err != nil {
+			// 		return err
+			// 	}
+			// }
 
 			log.Info().Msg("🏆 Designtime artifact updated successfully")
 		} else {
